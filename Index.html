@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public Consultation Form — [Organisation Name]</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:       #1B3A6B;
+  --brand-mid:   #2E6DA4;
+  --brand-light: #EBF2FA;
+  --brand-pale:  #F5F9FE;
+  --accent:      #E65100;
+  --accent-pale: #FFF3E0;
+  --gold:        #F9A825;
+  --success:     #2E7D32;
+  --success-pale:#F1F8E9;
+  --red:         #C62828;
+  --red-pale:    #FFEBEE;
+  --gray-50:     #FAFAFA;
+  --gray-100:    #F4F4F5;
+  --gray-200:    #E4E4E7;
+  --gray-300:    #D1D5DB;
+  --gray-500:    #71717A;
+  --gray-700:    #3F3F46;
+  --gray-900:    #18181B;
+  --white:       #FFFFFF;
+  --radius:      10px;
+  --radius-lg:   16px;
+  --shadow:      0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+  --shadow-lg:   0 4px 24px rgba(27,58,107,.13);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gray-100);
+  color: var(--gray-900);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── Page header ── */
+.site-header {
+  background: var(--brand);
+  color: white;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.2);
+}
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header-org {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  letter-spacing: .01em;
+  flex: 1;
+}
+.header-doc {
+  font-size: 12px;
+  opacity: .72;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* ── Progress bar ── */
+.progress-bar-wrap {
+  background: rgba(255,255,255,.15);
+  height: 4px;
+}
+.progress-bar-fill {
+  background: var(--gold);
+  height: 4px;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Main layout ── */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 16px 80px;
+}
+
+/* ── Step indicator ── */
+.step-indicator {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.step-item {
+  flex: 1;
+  padding: 12px 10px;
+  text-align: center;
+  cursor: pointer;
+  border-right: 1px solid var(--gray-200);
+  transition: background .2s;
+  position: relative;
+}
+.step-item:last-child { border-right: none; }
+.step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--gray-500);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 4px;
+  transition: all .25s;
+}
+.step-label {
+  font-size: 11px;
+  color: var(--gray-500);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.step-item.active .step-num {
+  background: var(--brand);
+  color: white;
+}
+.step-item.active .step-label { color: var(--brand); font-weight: 600; }
+.step-item.done .step-num {
+  background: var(--success);
+  color: white;
+}
+.step-item.done .step-label { color: var(--success); }
+
+/* ── Cards ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.card-header {
+  background: var(--brand);
+  color: white;
+  padding: 20px 28px 16px;
+}
+.card-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+.card-header p {
+  font-size: 13px;
+  opacity: .82;
+  line-height: 1.5;
+}
+.card-body { padding: 28px; }
+
+.section-divider {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-mid);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 0 0 10px;
+  border-bottom: 2px solid var(--brand-light);
+  margin: 24px 0 18px;
+}
+.section-divider:first-child { margin-top: 0; }
+
+/* ── Form fields ── */
+.field-group {
+  margin-bottom: 20px;
+}
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.field-label .req {
+  color: var(--accent);
+  margin-left: 3px;
+}
+.field-hint {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-bottom: 7px;
+  font-style: italic;
+  line-height: 1.4;
+}
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--gray-900);
+  background: var(--white);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brand-mid);
+  box-shadow: 0 0 0 3px rgba(46,109,164,.12);
+}
+input.error, select.error, textarea.error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(198,40,40,.1);
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2371717A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+textarea { min-height: 90px; resize: vertical; line-height: 1.55; }
+.char-count { font-size: 11px; color: var(--gray-500); text-align: right; margin-top: 3px; }
+
+/* ── Radio / Checkbox ── */
+.radio-group, .checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.radio-option, .checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all .18s;
+}
+.radio-option:hover, .checkbox-option:hover {
+  border-color: var(--brand-mid);
+  background: var(--brand-pale);
+}
+.radio-option.selected, .checkbox-option.selected {
+  border-color: var(--brand-mid);
+  background: var(--brand-light);
+}
+.radio-option input, .checkbox-option input {
+  width: auto;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--brand);
+}
+.radio-option label, .checkbox-option label {
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/* ── Impact level pills ── */
+.impact-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.impact-pill {
+  padding: 8px 18px;
+  border-radius: 99px;
+  border: 2px solid var(--gray-200);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+  user-select: none;
+}
+.impact-pill[data-val="Critical"] { color: #7B1010; border-color: #FFCDD2; background: #FFF5F5; }
+.impact-pill[data-val="High"]     { color: #7B3F00; border-color: #FFD8B1; background: #FFF8F1; }
+.impact-pill[data-val="Medium"]   { color: #4A4000; border-color: #FFF3A0; background: #FFFDE7; }
+.impact-pill[data-val="Low"]      { color: #1B4D20; border-color: #C8E6C9; background: #F1F8E9; }
+.impact-pill[data-val="Critical"].sel { background: #C62828; color: white; border-color: #C62828; }
+.impact-pill[data-val="High"].sel     { background: #E65100; color: white; border-color: #E65100; }
+.impact-pill[data-val="Medium"].sel   { background: #F9A825; color: #2D2000; border-color: #F9A825; }
+.impact-pill[data-val="Low"].sel      { background: #2E7D32; color: white; border-color: #2E7D32; }
+
+/* ── Comment block ── */
+.comment-block {
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-bottom: 16px;
+  position: relative;
+  background: var(--gray-50);
+  transition: border-color .2s;
+}
+.comment-block:hover { border-color: var(--brand-mid); }
+.comment-block-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.comment-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.comment-block-header h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  flex: 1;
+}
+.remove-comment-btn {
+  background: none;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--gray-500);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all .15s;
+}
+.remove-comment-btn:hover { background: var(--red-pale); border-color: var(--red); color: var(--red); }
+
+.comment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.comment-grid .full { grid-column: 1 / -1; }
+
+/* ── Add comment btn ── */
+.add-comment-btn {
+  width: 100%;
+  padding: 14px;
+  border: 2px dashed var(--brand-mid);
+  border-radius: var(--radius-lg);
+  background: var(--brand-pale);
+  color: var(--brand-mid);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.add-comment-btn:hover {
+  background: var(--brand-light);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* ── Navigation buttons ── */
+.nav-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+}
+.btn {
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all .18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.btn-primary {
+  background: var(--brand);
+  color: white;
+  box-shadow: 0 2px 8px rgba(27,58,107,.22);
+}
+.btn-primary:hover { background: var(--brand-mid); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(27,58,107,.3); }
+.btn-secondary {
+  background: var(--white);
+  color: var(--brand);
+  border: 1.5px solid var(--brand);
+}
+.btn-secondary:hover { background: var(--brand-light); }
+.btn-submit {
+  background: var(--success);
+  color: white;
+  padding: 14px 36px;
+  font-size: 15px;
+}
+.btn-submit:hover { background: #1B5E20; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(46,125,50,.3); }
+
+/* ── Response ID badge ── */
+.response-id-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--brand-light);
+  border: 1.5px solid var(--brand-mid);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin-top: 12px;
+}
+.response-id-badge .label { font-size: 11px; font-weight: 600; color: var(--brand); text-transform: uppercase; letter-spacing: .06em; }
+.response-id-badge .value { font-family: 'DM Mono', monospace, sans-serif; font-size: 15px; font-weight: 600; color: var(--brand); }
+
+/* ── Info box ── */
+.info-box {
+  background: var(--brand-pale);
+  border-left: 4px solid var(--brand-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--gray-700);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.info-box strong { color: var(--brand); }
+
+.warn-box {
+  background: var(--accent-pale);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--gray-700);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* ── Summary / review ── */
+.review-section {
+  margin-bottom: 20px;
+}
+.review-section h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--brand-light);
+}
+.review-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.review-table td { padding: 7px 10px; border-bottom: 1px solid var(--gray-100); vertical-align: top; }
+.review-table td:first-child { width: 38%; font-weight: 500; color: var(--gray-500); }
+.review-table td:last-child { color: var(--gray-900); }
+.comment-chip {
+  display: inline-block;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+.impact-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.impact-chip.Critical { background: #C62828; color: white; }
+.impact-chip.High     { background: #E65100; color: white; }
+.impact-chip.Medium   { background: #F9A825; color: #2D2000; }
+.impact-chip.Low      { background: #2E7D32; color: white; }
+
+/* ── Success screen ── */
+.success-screen {
+  text-align: center;
+  padding: 60px 28px;
+}
+.success-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--success-pale);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 36px;
+}
+.success-screen h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--brand);
+  margin-bottom: 10px;
+}
+.success-screen p { font-size: 15px; color: var(--gray-500); margin-bottom: 6px; }
+.success-id {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-light);
+  padding: 8px 20px;
+  border-radius: var(--radius);
+  margin: 16px 0;
+  letter-spacing: .05em;
+}
+.download-btn {
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .18s;
+}
+.download-btn:hover { background: var(--brand-mid); }
+
+/* ── Validation error msg ── */
+.field-error {
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 4px;
+  display: none;
+}
+.field-error.show { display: block; }
+
+/* ── Page transition ── */
+.page { display: none; animation: fadeIn .3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .comment-grid { grid-template-columns: 1fr; }
+  .comment-grid .full { grid-column: 1; }
+  .impact-group { gap: 6px; }
+  .impact-pill { padding: 7px 13px; font-size: 12px; }
+  .card-body { padding: 18px; }
+  .header-doc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Site header ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-org">[Organisation Name] — Public Consultation</div>
+    <div class="header-doc">[Document Title]<br><small>[Document Ref] · Round [X]</small></div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ── Step indicator ── -->
+  <div class="step-indicator">
+    <div class="step-item active" id="step1" onclick="goToStep(1)">
+      <div class="step-num">1</div>
+      <div class="step-label">Your Details</div>
+    </div>
+    <div class="step-item" id="step2" onclick="goToStep(2)">
+      <div class="step-num">2</div>
+      <div class="step-label">Comments</div>
+    </div>
+    <div class="step-item" id="step3" onclick="goToStep(3)">
+      <div class="step-num">3</div>
+      <div class="step-label">Review &amp; Submit</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       PAGE 1 — RESPONDENT INFO
+  ══════════════════════════════════════════════════════ -->
+  <div class="page active" id="page1">
+    <div class="card">
+      <div class="card-header">
+        <h2>Your Details</h2>
+        <p>This information is used to classify your response in the consultation analysis. Fields marked <strong>*</strong> are required.</p>
+      </div>
+      <div class="card-body">
+
+        <div class="info-box">
+          <strong>Anonymity option:</strong> You may write "Anonymous" in the Name field. Your organisation can still be listed if you choose. Your email is never shared publicly.
+        </div>
+
+        <div class="section-divider">Personal &amp; Organisation Details</div>
+
+        <div class="field-group">
+          <label class="field-label" for="fullName">Full name <span class="req">*</span></label>
+          <div class="field-hint">Write "Anonymous" to respond without name attribution.</div>
+          <input type="text" id="fullName" placeholder="e.g. Jane Doe or Anonymous">
+          <div class="field-error" id="err-fullName">Please enter your name or "Anonymous".</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="orgName">Organisation name <span class="req">*</span></label>
+          <div class="field-hint">Leave blank if responding as an individual.</div>
+          <input type="text" id="orgName" placeholder="e.g. Verra, IRENA, University of...">
+          <div class="field-error" id="err-orgName">Please enter your organisation name.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="field-group">
+            <label class="field-label" for="country">Country / Region <span class="req">*</span></label>
+            <input type="text" id="country" placeholder="e.g. India, EU, Global">
+            <div class="field-error" id="err-country">Please enter your country or region.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="jobTitle">Job title / Role</label>
+            <input type="text" id="jobTitle" placeholder="e.g. Senior Carbon Analyst">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="email">Email address</label>
+          <div class="field-hint">Optional — used for follow-up only. Never shared publicly.</div>
+          <input type="email" id="email" placeholder="you@organisation.org">
+        </div>
+
+        <div class="section-divider">Stakeholder Classification</div>
+
+        <div class="field-group">
+          <label class="field-label">Stakeholder category <span class="req">*</span></label>
+          <div class="field-hint">Select the category that best describes your primary role.</div>
+          <div class="radio-group" id="stakeholderGroup">
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Project Developer / Activity Developer"> <label>Project Developer / Activity Developer</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Validation & Verification Body (VVB)"> <label>Validation &amp; Verification Body (VVB)</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="NGO / Civil Society Organisation"> <label>NGO / Civil Society Organisation</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Government / Policymaker"> <label>Government / Policymaker</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Academic / Research Institution"> <label>Academic / Research Institution</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Financial Institution / Investor"> <label>Financial Institution / Investor</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Industry Association / Trade Body"> <label>Industry Association / Trade Body</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Technology / Equipment Provider"> <label>Technology / Equipment Provider</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Carbon Market Participant / Trader"> <label>Carbon Market Participant / Trader</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Consultant / Advisory Firm"> <label>Consultant / Advisory Firm</label></label>
+            <label class="radio-option"><input type="radio" name="stakeholder" value="Other"> <label>Other</label></label>
+          </div>
+          <div class="field-error" id="err-stakeholder">Please select a stakeholder category.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="experience">Years of experience in this sector <span class="req">*</span></label>
+          <select id="experience">
+            <option value="">— Select —</option>
+            <option>Less than 2 years</option>
+            <option>2–5 years</option>
+            <option>5–10 years</option>
+            <option>More than 10 years</option>
+          </select>
+          <div class="field-error" id="err-experience">Please select your experience level.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Consent to listing in the public consultation report <span class="req">*</span></label>
+          <div class="radio-group" id="consentGroup">
+            <label class="radio-option"><input type="radio" name="consent" value="Yes — list my organisation name"> <label>Yes — list my organisation name</label></label>
+            <label class="radio-option"><input type="radio" name="consent" value="Yes — list my name only"> <label>Yes — list my name only</label></label>
+            <label class="radio-option"><input type="radio" name="consent" value="No — respond anonymously"> <label>No — respond anonymously</label></label>
+          </div>
+          <div class="field-error" id="err-consent">Please select a consent option.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Willing to participate in a follow-up interview or working group?</label>
+          <div class="radio-group" id="willingGroup">
+            <label class="radio-option"><input type="radio" name="willing" value="Yes — please contact me"> <label>Yes — please contact me</label></label>
+            <label class="radio-option"><input type="radio" name="willing" value="Maybe — share details first"> <label>Maybe — share details first</label></label>
+            <label class="radio-option"><input type="radio" name="willing" value="No"> <label>No</label></label>
+          </div>
+        </div>
+
+        <div class="section-divider">Declaration</div>
+
+        <div class="warn-box">
+          I confirm that the information provided in this form represents my own professional views and/or those of my organisation. I understand that my submission may be made publicly available in accordance with the consent option selected above.
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">I confirm the above declaration <span class="req">*</span></label>
+          <div class="radio-group" id="declarationGroup">
+            <label class="radio-option"><input type="radio" name="declaration" value="Yes"> <label>Yes, I confirm</label></label>
+            <label class="radio-option"><input type="radio" name="declaration" value="No"> <label>No</label></label>
+          </div>
+          <div class="field-error" id="err-declaration">You must confirm the declaration to proceed.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="nextPage(1)">Continue to Comments &nbsp;→</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       PAGE 2 — SECTION COMMENTS
+  ══════════════════════════════════════════════════════ -->
+  <div class="page" id="page2">
+    <div class="card">
+      <div class="card-header">
+        <h2>Section Comments</h2>
+        <p>Add one comment per issue. Each comment is one entry — do not bundle multiple issues together. Add as many as you need.</p>
+      </div>
+      <div class="card-body">
+
+        <div class="info-box">
+          <strong>How this works:</strong> Click <em>"Add another comment"</em> to add new entries. Each comment captures the document section, type of issue, your description, rationale, suggested change, and impact level. Required fields are marked <strong>*</strong>.
+        </div>
+
+        <div id="commentsContainer"></div>
+
+        <button class="add-comment-btn" onclick="addComment()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add another comment
+        </button>
+
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevPage(2)">← Back</button>
+      <button class="btn btn-primary" onclick="nextPage(2)">Review &amp; Submit &nbsp;→</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       PAGE 3 — REVIEW & SUBMIT
+  ══════════════════════════════════════════════════════ -->
+  <div class="page" id="page3">
+    <div class="card">
+      <div class="card-header">
+        <h2>Review &amp; Submit</h2>
+        <p>Please review your submission below before sending. Go back to make any changes.</p>
+      </div>
+      <div class="card-body" id="reviewContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="prevPage(3)">← Back to Comments</button>
+      <button class="btn btn-submit" onclick="submitForm()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Submit Consultation Response
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SUCCESS SCREEN
+  ══════════════════════════════════════════════════════ -->
+  <div class="page" id="page4">
+    <div class="card">
+      <div class="success-screen">
+        <div class="success-icon">✓</div>
+        <h2>Submission Received</h2>
+        <p>Thank you for participating in this public consultation.</p>
+        <p>Your Response ID is:</p>
+        <div class="success-id" id="finalResponseId">—</div>
+        <p style="color:var(--gray-500);font-size:13px;margin-top:4px;">Please keep this ID for your records. Quote it in any follow-up correspondence.</p>
+
+        <div style="margin-top:28px;padding:18px;background:var(--brand-pale);border-radius:var(--radius-lg);text-align:left;">
+          <div style="font-size:12px;font-weight:600;color:var(--brand);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">What happens next</div>
+          <div style="font-size:13px;color:var(--gray-700);line-height:1.7;">
+            · All responses will be reviewed by the technical secretariat<br>
+            · A Comment-Response Table (CRT) will be published after the consultation closes<br>
+            · Respondents who consented to listing will be acknowledged in the published report<br>
+            · For enquiries, contact: <strong>[contact@organisation.org]</strong> quoting your Response ID
+          </div>
+        </div>
+
+        <button class="download-btn" onclick="downloadJSON()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download my submission (JSON)
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────────
+const DOC_SECTIONS = [
+  "1 | [Section Title — replace with ToC]",
+  "2 | [Section Title — replace with ToC]",
+  "3 | [Section Title — replace with ToC]",
+  "4 | [Section Title — replace with ToC]",
+  "5 | [Section Title — replace with ToC]",
+  "6 | [Section Title — replace with ToC]",
+  "7 | [Section Title — replace with ToC]",
+  "8 | [Section Title — replace with ToC]",
+  "9 | [Section Title — replace with ToC]",
+  "10 | [Section Title — replace with ToC]",
+  "Annex 1 | [Annex Title — replace]",
+  "Annex 2 | [Annex Title — replace]",
+  "General / Cross-cutting",
+];
+
+const COMMENT_TYPES = [
+  "Technical — substantive methodology / content issue",
+  "Editorial — wording, grammar, or formatting",
+  "Structural — document organisation or flow",
+  "Definitional — unclear or missing definition",
+  "Factual — incorrect data or reference",
+  "Regulatory / Policy — alignment concern",
+  "Usability — unclear guidance for practitioners",
+  "Other",
+];
+
+const THEMATIC_TAGS = [
+  "Additionality", "Baseline", "MRV / Monitoring", "Leakage",
+  "Permanence / Reversals", "Environmental Safeguards", "Social Safeguards",
+  "Double Counting", "Data Quality / Uncertainty", "Policy Alignment",
+  "Financial Provisions", "Governance", "Other",
+];
+
+const IMPACT_LEVELS = ["Critical", "High", "Medium", "Low"];
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let currentPage = 1;
+let commentCount = 0;
+let submissionData = {};
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Radio option interactivity
+  document.querySelectorAll('.radio-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      const radio = this.querySelector('input[type="radio"]');
+      const name = radio.name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.closest('.radio-option').classList.remove('selected');
+      });
+      radio.checked = true;
+      this.classList.add('selected');
+    });
+  });
+
+  // Add first comment block
+  addComment();
+  updateProgress();
+});
+
+// ── Options builder ───────────────────────────────────────────────────────────
+function buildOptions(arr, selectedVal = '') {
+  return '<option value="">— Select —</option>' +
+    arr.map(v => `<option value="${v}"${v === selectedVal ? ' selected' : ''}>${v}</option>`).join('');
+}
+
+// ── Comment block ─────────────────────────────────────────────────────────────
+function addComment() {
+  commentCount++;
+  const idx = commentCount;
+  const id = `comment_${idx}`;
+
+  const html = `
+  <div class="comment-block" id="${id}">
+    <div class="comment-block-header">
+      <div class="comment-num">${idx}</div>
+      <h4>Comment ${idx}</h4>
+      ${idx > 1 ? `<button class="remove-comment-btn" onclick="removeComment('${id}')">✕ Remove</button>` : ''}
+    </div>
+
+    <div class="comment-grid">
+
+      <div class="field-group full">
+        <label class="field-label">Document section <span class="req">*</span></label>
+        <div class="field-hint">Select the section of the document this comment relates to.</div>
+        <select id="${id}_section" onchange="clearErr('${id}_section')">
+          ${buildOptions(DOC_SECTIONS)}
+        </select>
+        <div class="field-error" id="err-${id}_section">Please select a document section.</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Clause / paragraph reference</label>
+        <div class="field-hint">e.g. Clause 3.2.1 · Page 14, para 3</div>
+        <input type="text" id="${id}_clause" placeholder="e.g. §3.2.1 or Page 14">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Comment type <span class="req">*</span></label>
+        <select id="${id}_type" onchange="clearErr('${id}_type')">
+          ${buildOptions(COMMENT_TYPES)}
+        </select>
+        <div class="field-error" id="err-${id}_type">Please select a comment type.</div>
+      </div>
+
+      <div class="field-group full">
+        <label class="field-label">Comment description — <em>What is the issue?</em> <span class="req">*</span></label>
+        <div class="field-hint">Describe the issue clearly. Copy-paste the original text from the document where relevant.</div>
+        <textarea id="${id}_description" rows="4" placeholder="Describe the issue..." oninput="updateCharCount(this, '${id}_desc_count'); clearErr('${id}_description')"></textarea>
+        <div class="char-count" id="${id}_desc_count">0 characters</div>
+        <div class="field-error" id="err-${id}_description">Please describe the issue.</div>
+      </div>
+
+      <div class="field-group full">
+        <label class="field-label">Rationale / justification — <em>Why is it an issue?</em> <span class="req">*</span></label>
+        <div class="field-hint">Explain why this is a problem. Reference evidence, standards, or literature where applicable.</div>
+        <textarea id="${id}_rationale" rows="3" placeholder="Explain why this matters..." oninput="updateCharCount(this, '${id}_rat_count'); clearErr('${id}_rationale')"></textarea>
+        <div class="char-count" id="${id}_rat_count">0 characters</div>
+        <div class="field-error" id="err-${id}_rationale">Please provide a rationale.</div>
+      </div>
+
+      <div class="field-group full">
+        <label class="field-label">Suggested change — <em>What should change?</em> <span class="req">*</span></label>
+        <div class="field-hint">Propose specific wording, a revised approach, or describe the direction of change needed.</div>
+        <textarea id="${id}_suggestion" rows="3" placeholder="Suggest a specific change..." oninput="updateCharCount(this, '${id}_sug_count'); clearErr('${id}_suggestion')"></textarea>
+        <div class="char-count" id="${id}_sug_count">0 characters</div>
+        <div class="field-error" id="err-${id}_suggestion">Please suggest a change or resolution.</div>
+      </div>
+
+      <div class="field-group full">
+        <label class="field-label">Impact level <span class="req">*</span></label>
+        <div class="field-hint">Critical = must be resolved before publication · High = major · Medium = moderate · Low = minor / editorial</div>
+        <div class="impact-group" id="${id}_impactGroup">
+          ${IMPACT_LEVELS.map(l => `<div class="impact-pill" data-val="${l}" data-parent="${id}_impactGroup" onclick="selectImpact(this)">${l}</div>`).join('')}
+        </div>
+        <input type="hidden" id="${id}_impact">
+        <div class="field-error" id="err-${id}_impact">Please select an impact level.</div>
+      </div>
+
+      <div class="field-group full">
+        <label class="field-label">Thematic tag(s)</label>
+        <div class="field-hint">Select all themes this comment relates to (optional but recommended).</div>
+        <div class="checkbox-group" id="${id}_tags">
+          ${THEMATIC_TAGS.map(t => `
+          <label class="checkbox-option">
+            <input type="checkbox" name="${id}_tag" value="${t}" onchange="this.closest('.checkbox-option').classList.toggle('selected',this.checked)">
+            <label>${t}</label>
+          </label>`).join('')}
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Original text (copy-paste from document)</label>
+        <textarea id="${id}_original" rows="2" placeholder="Paste the specific text this comment refers to..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Supporting document / reference link</label>
+        <div class="field-hint">URL to evidence, publication, or standard.</div>
+        <input type="text" id="${id}_link" placeholder="https://...">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Your priority for this comment (1 = highest)</label>
+        <div class="field-hint">Rank this comment relative to your others (1–10).</div>
+        <input type="number" id="${id}_priority" min="1" max="10" placeholder="e.g. 1">
+      </div>
+
+    </div>
+  </div>`;
+
+  document.getElementById('commentsContainer').insertAdjacentHTML('beforeend', html);
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function removeComment(id) {
+  document.getElementById(id).remove();
+}
+
+function selectImpact(el) {
+  const groupId = el.dataset.parent;
+  document.querySelectorAll(`#${groupId} .impact-pill`).forEach(p => p.classList.remove('sel'));
+  el.classList.add('sel');
+  // store in hidden input — find the comment block
+  const blockId = groupId.replace('_impactGroup', '');
+  document.getElementById(`${blockId}_impact`).value = el.dataset.val;
+  clearErr(`${blockId}_impact`);
+}
+
+function updateCharCount(el, countId) {
+  const el2 = document.getElementById(countId);
+  if (el2) el2.textContent = el.value.length + ' characters';
+}
+
+function clearErr(fieldId) {
+  const err = document.getElementById('err-' + fieldId);
+  const field = document.getElementById(fieldId);
+  if (err) err.classList.remove('show');
+  if (field) field.classList.remove('error');
+}
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+function updateProgress() {
+  const pct = ((currentPage - 1) / 3) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+
+  document.querySelectorAll('.step-item').forEach((el, i) => {
+    el.classList.remove('active', 'done');
+    if (i + 1 < currentPage) el.classList.add('done');
+    if (i + 1 === currentPage) el.classList.add('active');
+  });
+}
+
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  currentPage = n;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goToStep(n) {
+  if (n < currentPage) showPage(n);
+}
+
+function prevPage(from) { showPage(from - 1); }
+
+function nextPage(from) {
+  if (from === 1) {
+    if (!validatePage1()) return;
+    generateResponseId();
+    showPage(2);
+  } else if (from === 2) {
+    if (!validatePage2()) return;
+    buildReview();
+    showPage(3);
+  }
+}
+
+// ── Response ID ───────────────────────────────────────────────────────────────
+function generateResponseId() {
+  const name = document.getElementById('fullName').value.trim();
+  const org = document.getElementById('orgName').value.trim();
+  const initials = name === 'Anonymous' ? 'ANON'
+    : name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 3);
+  const orgAbbr = org ? org.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 4) : 'IND';
+  const date = new Date();
+  const ds = date.getFullYear().toString() +
+    String(date.getMonth()+1).padStart(2,'0') +
+    String(date.getDate()).padStart(2,'0');
+  submissionData.responseId = `${initials}-${orgAbbr}-${ds}`;
+  document.getElementById('finalResponseId').textContent = submissionData.responseId;
+}
+
+// ── Validation ────────────────────────────────────────────────────────────────
+function showErr(fieldId, msg) {
+  const el = document.getElementById('err-' + fieldId);
+  const field = document.getElementById(fieldId);
+  if (el) { el.textContent = msg || el.textContent; el.classList.add('show'); }
+  if (field) field.classList.add('error');
+}
+
+function validatePage1() {
+  let ok = true;
+  const name = document.getElementById('fullName').value.trim();
+  if (!name) { showErr('fullName'); ok = false; }
+  const org = document.getElementById('orgName').value.trim();
+  if (!org) { showErr('orgName'); ok = false; }
+  const country = document.getElementById('country').value.trim();
+  if (!country) { showErr('country'); ok = false; }
+  const stakeholder = document.querySelector('input[name="stakeholder"]:checked');
+  if (!stakeholder) { showErr('stakeholder'); ok = false; }
+  const exp = document.getElementById('experience').value;
+  if (!exp) { showErr('experience'); ok = false; }
+  const consent = document.querySelector('input[name="consent"]:checked');
+  if (!consent) { showErr('consent'); ok = false; }
+  const decl = document.querySelector('input[name="declaration"]:checked');
+  if (!decl || decl.value !== 'Yes') { showErr('declaration', 'You must confirm the declaration to proceed.'); ok = false; }
+  if (!ok) {
+    document.querySelector('.field-error.show')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return ok;
+}
+
+function validatePage2() {
+  const blocks = document.querySelectorAll('.comment-block');
+  if (blocks.length === 0) { alert('Please add at least one comment.'); return false; }
+  let ok = true;
+  blocks.forEach(block => {
+    const id = block.id;
+    const section = document.getElementById(`${id}_section`).value;
+    if (!section) { showErr(`${id}_section`); ok = false; }
+    const type = document.getElementById(`${id}_type`).value;
+    if (!type) { showErr(`${id}_type`); ok = false; }
+    const desc = document.getElementById(`${id}_description`).value.trim();
+    if (!desc) { showErr(`${id}_description`); ok = false; }
+    const rat = document.getElementById(`${id}_rationale`).value.trim();
+    if (!rat) { showErr(`${id}_rationale`); ok = false; }
+    const sug = document.getElementById(`${id}_suggestion`).value.trim();
+    if (!sug) { showErr(`${id}_suggestion`); ok = false; }
+    const impact = document.getElementById(`${id}_impact`).value;
+    if (!impact) { showErr(`${id}_impact`); ok = false; }
+  });
+  if (!ok) {
+    document.querySelector('.field-error.show')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return ok;
+}
+
+// ── Build review ──────────────────────────────────────────────────────────────
+function buildReview() {
+  const rv = document.getElementById('reviewContent');
+  const name = document.getElementById('fullName').value;
+  const org = document.getElementById('orgName').value;
+  const country = document.getElementById('country').value;
+  const email = document.getElementById('email').value;
+  const jobTitle = document.getElementById('jobTitle').value;
+  const stakeholder = document.querySelector('input[name="stakeholder"]:checked')?.value || '—';
+  const experience = document.getElementById('experience').value;
+  const consent = document.querySelector('input[name="consent"]:checked')?.value || '—';
+  const willing = document.querySelector('input[name="willing"]:checked')?.value || 'Not specified';
+
+  let html = `
+    <div class="info-box" style="margin-bottom:20px;">
+      Your <strong>Response ID</strong> will be: <strong style="font-family:monospace;font-size:15px;">${submissionData.responseId}</strong><br>
+      <span style="font-size:12px;color:var(--gray-500)">Keep this for your records and use it in any follow-up correspondence.</span>
+    </div>
+
+    <div class="review-section">
+      <h4>Respondent details</h4>
+      <table class="review-table">
+        <tr><td>Name</td><td>${name}</td></tr>
+        <tr><td>Organisation</td><td>${org || '—'}</td></tr>
+        <tr><td>Country / Region</td><td>${country}</td></tr>
+        <tr><td>Email</td><td>${email || '—'}</td></tr>
+        <tr><td>Job title</td><td>${jobTitle || '—'}</td></tr>
+        <tr><td>Stakeholder category</td><td>${stakeholder}</td></tr>
+        <tr><td>Experience</td><td>${experience}</td></tr>
+        <tr><td>Consent</td><td>${consent}</td></tr>
+        <tr><td>Follow-up</td><td>${willing}</td></tr>
+      </table>
+    </div>
+    <div class="review-section">
+      <h4>Comments (${document.querySelectorAll('.comment-block').length} submitted)</h4>`;
+
+  document.querySelectorAll('.comment-block').forEach((block, i) => {
+    const bid = block.id;
+    const section = document.getElementById(`${bid}_section`).value;
+    const clause = document.getElementById(`${bid}_clause`).value;
+    const type = document.getElementById(`${bid}_type`).value;
+    const desc = document.getElementById(`${bid}_description`).value;
+    const rat = document.getElementById(`${bid}_rationale`).value;
+    const sug = document.getElementById(`${bid}_suggestion`).value;
+    const impact = document.getElementById(`${bid}_impact`).value;
+    const tags = [...block.querySelectorAll(`input[name="${bid}_tag"]:checked`)].map(c => c.value);
+    const orig = document.getElementById(`${bid}_original`).value;
+    const link = document.getElementById(`${bid}_link`).value;
+    const priority = document.getElementById(`${bid}_priority`).value;
+
+    html += `
+      <div style="border:1px solid var(--gray-200);border-radius:var(--radius);padding:16px;margin-bottom:12px;background:var(--gray-50);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <div class="comment-num">${i+1}</div>
+          <strong style="font-size:13px;">Comment ${i+1}</strong>
+          <span class="impact-chip ${impact}">${impact}</span>
+          ${tags.map(t => `<span class="comment-chip">${t}</span>`).join('')}
+        </div>
+        <table class="review-table">
+          <tr><td>Section</td><td>${section}</td></tr>
+          ${clause ? `<tr><td>Clause ref</td><td>${clause}</td></tr>` : ''}
+          <tr><td>Comment type</td><td>${type}</td></tr>
+          <tr><td>Description</td><td>${desc}</td></tr>
+          <tr><td>Rationale</td><td>${rat}</td></tr>
+          <tr><td>Suggested change</td><td>${sug}</td></tr>
+          ${orig ? `<tr><td>Original text</td><td><em>${orig}</em></td></tr>` : ''}
+          ${link ? `<tr><td>Reference link</td><td>${link}</td></tr>` : ''}
+          ${priority ? `<tr><td>Priority</td><td>${priority}</td></tr>` : ''}
+        </table>
+      </div>`;
+  });
+
+  html += '</div>';
+  rv.innerHTML = html;
+
+  // Build submission data object
+  submissionData.respondent = { name, org, country, email, jobTitle, stakeholder, experience, consent, willing };
+  submissionData.comments = [];
+  document.querySelectorAll('.comment-block').forEach((block, i) => {
+    const bid = block.id;
+    submissionData.comments.push({
+      commentId: `C-${String(i+1).padStart(4,'0')}`,
+      responseId: submissionData.responseId,
+      section: document.getElementById(`${bid}_section`).value,
+      clause: document.getElementById(`${bid}_clause`).value,
+      type: document.getElementById(`${bid}_type`).value,
+      description: document.getElementById(`${bid}_description`).value,
+      rationale: document.getElementById(`${bid}_rationale`).value,
+      suggestedChange: document.getElementById(`${bid}_suggestion`).value,
+      impactLevel: document.getElementById(`${bid}_impact`).value,
+      thematicTags: [...block.querySelectorAll(`input[name="${bid}_tag"]:checked`)].map(c => c.value),
+      originalText: document.getElementById(`${bid}_original`).value,
+      supportingLink: document.getElementById(`${bid}_link`).value,
+      priority: document.getElementById(`${bid}_priority`).value,
+    });
+  });
+  submissionData.submittedAt = new Date().toISOString();
+  submissionData.documentRef = '[Document Ref]';
+}
+
+// ── Submit ────────────────────────────────────────────────────────────────────
+function submitForm() {
+  // In production: POST submissionData to your backend endpoint
+  // fetch('/api/submit', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(submissionData) })
+  console.log('Submission payload:', JSON.stringify(submissionData, null, 2));
+  document.getElementById('finalResponseId').textContent = submissionData.responseId;
+
+  // Hide step indicator on success
+  document.querySelector('.step-indicator').style.display = 'none';
+  document.getElementById('progressBar').style.width = '100%';
+  showPage(4);
+}
+
+// ── Download JSON ─────────────────────────────────────────────────────────────
+function downloadJSON() {
+  const blob = new Blob([JSON.stringify(submissionData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `consultation_${submissionData.responseId}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
